@@ -34,7 +34,7 @@ public class UsuarioDAO {
         return "USR-" + base;
     }
 
-    public void registraUsuario(String nombre, String correo, String passwordPlano) throws SQLException {
+    public void registrarUsuario(String nombre, String correo, String passwordPlano) throws SQLException {
         String sqlUsuario = "INSERT INTO usuarios (nombre, correo, contrasena_hash, codigo_contacto) VALUES (?, ?, ?, ?)";
         String sqlPerfil = "INSERT INTO perfiles (id_usuario) VALUES (?)";
 
@@ -89,7 +89,7 @@ public class UsuarioDAO {
                 }
 
                 String hashGuardado = rs.getString("contrasena_hash");
-                if (hashGuardado.equals(hashIngrasado)){
+                if (!hashGuardado.equals(hashIngrasado)){
                     throw new SQLException("Contraseña incorrecta.");
 
                 }

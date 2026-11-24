@@ -12,7 +12,7 @@ public class Sesion {
     public static void setUsuarioActual(Usuario usuario){
         usuarioActual = usuario;
     }
-    public static Object getUsuarioActual(){
+    public static Usuario getUsuarioActual(){
         return  usuarioActual;
     }
     public static void cerrarSesion(){
