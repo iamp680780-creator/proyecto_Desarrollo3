@@ -72,7 +72,7 @@ public class UsuarioDAO {
     }
     public Usuario iniciarSesion(String correo, String passwordPlano) throws SQLException{
         // consulta las columnas necesarias del usuario
-        String sql = "SELECT id_usuario, nombre, correo, contrasena_hash, codigo_contacto, fecha_registro "+ "FROM usuarios WHERE corro = ?";
+        String sql = "SELECT id_usuario, nombre, correo, contrasena_hash, codigo_contacto, fecha_registro "+ "FROM usuarios WHERE correo = ?";
 
         //hashea la contraseña ingresada para compararla con la que esta guardad
         String hashIngrasado = hashearPassword(passwordPlano);
@@ -89,7 +89,7 @@ public class UsuarioDAO {
                 }
 
                 String hashGuardado = rs.getString("contrasena_hash");
-                if (hashGuardado != hashIngrasado){
+                if (hashGuardado.equals(hashIngrasado)){
                     throw new SQLException("Contraseña incorrecta.");
 
                 }
