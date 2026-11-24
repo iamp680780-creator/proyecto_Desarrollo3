@@ -4,6 +4,7 @@ import modelos.Mensaje;
 
 import java.io.IOException;
 import java.net.*;
+import java.nio.charset.StandardCharsets;
 
 public class ClienteChat {
     //se usara usuario, arma el mensaje y lo manda a traves de DatagramPacket y el servidor lo recibe con Datagramsocket
@@ -22,5 +23,19 @@ public class ClienteChat {
         if (mensaje == null){
             return;
         }
+
+        String textoPlano = mensaje.getEmisor()
+                + "|||" + mensaje.getContenido()
+                + "|||" + mensaje.getHora();
+
+        byte[] datos = textoPlano.getBytes(StandardCharsets.UTF_8);
+
+        DatagramPacket paquete = new DatagramPacket(datos, datos.length, direccionServer, puertoservidor);
+
+        socket.send(paquete);
+    }
+    public void cerrar(){
+        if (socket != null & !socket.isClosed())
+            socket.close();
     }
 }
