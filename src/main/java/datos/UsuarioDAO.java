@@ -3,6 +3,7 @@ package datos;
 import config.ConexionBD;
 import modelos.Usuario;
 
+import java.time.LocalDateTime;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -95,10 +96,17 @@ public class UsuarioDAO {
                 int idUsuario = rs.getInt("id_usuario");
                 String nombre = rs.getString("nombre");
                 String codigoContacto = rs.getString("codigo_contacto");
-                Timestamp fechaRegistro = rs.getTimestamp("fecha_registro");
+                Timestamp ts = rs.getTimestamp("fecha_registro");
+                LocalDateTime fechaRegistro = (ts != null) ? ts.toLocalDateTime() : null;
 
-                return new Usuario(idUsuario, nombre, correo, codigoContacto, fechaRegistro);
-
+                return new Usuario(
+                        idUsuario,
+                        nombre,
+                        correo,
+                        hashGuardado,
+                        codigoContacto,
+                        fechaRegistro
+                );
             }
         }catch (SQLException e) {
             // Mantiene mensajes claros de credenciales y envuelve fallas de conexión/SQL
