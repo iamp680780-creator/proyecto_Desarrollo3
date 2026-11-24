@@ -1,6 +1,7 @@
 package datos;
 
 import config.ConexionBD;
+import modelos.Usuario;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -66,6 +67,46 @@ public class UsuarioDAO {
                 throw new SQLException("Ya existe un usuario con ese correo.", e);
             }
             throw new SQLException("Error al registrar el usuario.", e);
+        }
+    }
+    public Usuario iniciarSesion(String correo, String passwordPlano) throws SQLException{
+        // consulta las columnas necesarias del usuario
+        String sql = "SELECT id_usuario, nombre, correo, contrasena_hash, codigo_contacto, fecha_registro "+ "FROM usuarios WHERE corro = ?";
+
+        //hashea la contraseña ingresada para compararla con la que esta guardad
+        String hashIngrasado = hashearPassword(passwordPlano);
+
+        try(Connection conn = ConexionBD.getConexion();
+        PreparedStatement ps = conn.prepareStatement(sql)){
+
+            ps.setString(1, correo);
+
+            try(ResultSet rs = ps.executeQuery()) {
+                 // si rs.next es false el correo no existe
+                if (!rs.next()){
+                    throw new SQLException("Contraseña incorrecta.");
+                }
+
+                String hashGuardado = rs.getString("contrasena_hash");
+                if (hashGuardado != hashIngrasado){
+                    throw new SQLException("Contraseña incorrecta.");
+
+                }
+                int idUsuario = rs.getInt("id_usuario");
+                String nombre = rs.getString("nombre");
+                String codigoContacto = rs.getString("codigo_contacto");
+                Timestamp fechaRegistro = rs.getTimestamp("fecha_registro");
+
+                return new Usuario(idUsuario, nombre, correo, codigoContacto, fechaRegistro);
+
+            }
+        }catch (SQLException e) {
+            // Mantiene mensajes claros de credenciales y envuelve fallas de conexión/SQL
+            if (e.getMessage() != null &&
+                    (e.getMessage().startsWith("No existe") || e.getMessage().startsWith("Contraseña"))) {
+                throw e;
+            }
+            throw new SQLException("Error al consultar el usuario en la base de datos.", e);
         }
     }
 }
