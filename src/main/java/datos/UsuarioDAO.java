@@ -1,4 +1,71 @@
 package datos;
 
+import config.ConexionBD;
+
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.sql.*;
+import java.util.UUID;
+
 public class UsuarioDAO {
+
+    public String hashearPassword(String passwordPlano) {
+        try {
+            //Calcula el hash SHA-256 en hexadecimal a partir de la contraseña
+            MessageDigest md = MessageDigest.getInstance("SHA-256");
+            byte[] hashBytes = md.digest(passwordPlano.getBytes(StandardCharsets.UTF_8));
+            StringBuilder sb = new StringBuilder();
+            for (byte b : hashBytes) {
+                sb.append(String.format("%02x", b));
+            }
+            return sb.toString();
+        } catch (NoSuchAlgorithmException e) {
+            throw new RuntimeException("Error al hashear contraseña,", e);
+        }
+    }
+
+
+    //genera el codigo de contacto
+    public String generarCodigoContacto() {
+        String base = UUID.randomUUID().toString().replace("-", "").substring(0, 8).toUpperCase();
+        return "USR-" + base;
+    }
+
+    public void registraUsuario(String nombre, String correo, String passwordPlano) throws SQLException {
+        String sqlUsuario = "INSERT INTO usuarios (nombre, correo, contrasena_hash, codigo_contacto) VALUES (?, ?, ?, ?)";
+        String sqlPerfil = "INSERT INTO perfiles (id_usuario) VALUES (?)";
+
+        String hash = hashearPassword(passwordPlano);
+        String codigo = generarCodigoContacto();
+
+        try (Connection conn = ConexionBD.getConexion();
+             PreparedStatement psUsuario = conn.prepareStatement(sqlUsuario, Statement.RETURN_GENERATED_KEYS)) {
+
+            psUsuario.setString(1, nombre);
+            psUsuario.setString(2, correo);
+            psUsuario.setString(3, hash);
+            psUsuario.setString(4, codigo);
+
+            psUsuario.executeUpdate();
+
+            //Obtiene el id_usuario y lo inserta en perfiles
+            try (ResultSet keys = psUsuario.getGeneratedKeys()) {
+                if (keys.next()) {
+                    int idGenerado = keys.getInt(1);
+                    try (PreparedStatement psPerfil = conn.prepareStatement(sqlPerfil)) {
+                        psPerfil.setInt(1, idGenerado);
+                        psPerfil.executeUpdate();
+                    }
+                }
+            }
+
+        } catch (SQLException e) {
+            // Traduce errores de SQL a mensajes claros para la vista
+            if ("23000".equals(e.getSQLState())) {
+                throw new SQLException("Ya existe un usuario con ese correo.", e);
+            }
+            throw new SQLException("Error al registrar el usuario.", e);
+        }
+    }
 }
