@@ -67,5 +67,4 @@ CREATE TABLE IF NOT EXISTS contactos_vinculados (
 
 -- Datos iniciales: 2 foros precargados
 INSERT IGNORE INTO foros (titulo, descripcion) VALUES
-    ('General y Campus', 'Avisos, dudas de materias y conversación general de la comunidad.'),
-    ('Proyectos y Tecnología', 'Programación, redes, bases de datos, hardware y ideas de equipo.');
+    ('Foro Anónimo', 'Foro general y chat en vivo de la comunidad sin mostrar identidad pública.');

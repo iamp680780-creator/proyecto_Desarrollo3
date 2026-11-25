@@ -11,6 +11,7 @@ public class Aplicacion extends Application {
 
     @Override
     public void start(Stage primaryStage) {
-//ola
     }
+    //hola
 }
+//HOLA
