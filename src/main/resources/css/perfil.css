@@ -1,0 +1,8 @@
+.border-pane,
+.Scroll-pane,
+.Anchor-Pane{
+    -fx-background-color:  #1C1D1F}
+
+.Text-field{
+    -fx-background-color: #245856
+}
