@@ -16,7 +16,7 @@
                <children>
                   <ImageView fitHeight="136.0" fitWidth="149.0" layoutX="422.0" layoutY="21.0" pickOnBounds="true">
                      <image>
-                        <Image url="@../imagenes/images%20(10).jpg" />
+                        <Image url="@../imagenes/images (10).jpg" />
                      </image>
                   </ImageView>
                   <TextField layoutX="18.0" layoutY="18.0" prefHeight="141.0" prefWidth="382.0" />
