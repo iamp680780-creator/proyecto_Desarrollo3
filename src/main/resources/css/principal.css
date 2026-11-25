@@ -1,0 +1,23 @@
+/* =========================================================
+   ESTILO TWITCH DISCOVER ADAPTADO A TU JERARQUÍA ACTUAL
+   ========================================================= */
+
+/* Contenedor principal y VBox central */
+.root,
+.border-pane,
+.vbox {
+    -fx-background-color: #0e0e10;
+    -fx-font-family: "Segoe UI", "Inter", sans-serif;
+}
+
+/* Filas de contenido (HBox) */
+.hbox {
+    -fx-background-color: #245856;
+    -fx-padding: 8 16 8 16;
+    -fx-spacing: 14;
+    -fx-alignment: CENTER_LEFT;
+}
+.Anchor-Pane{
+    -fx-background-color: #1C473D;
+}
+

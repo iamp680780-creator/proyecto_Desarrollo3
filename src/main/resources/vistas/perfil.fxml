@@ -1,14 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="CONTROLLER_NAME"
-            prefHeight="400.0" prefWidth="600.0">
-
-</AnchorPane>
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+   <center>
+      <ScrollPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+        <content>
+          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="398.0" prefWidth="597.0" styleClass="border-pane" stylesheets="@../css/perfil.css">
+               <children>
+                  <ImageView fitHeight="136.0" fitWidth="149.0" layoutX="422.0" layoutY="21.0" pickOnBounds="true">
+                     <image>
+                        <Image url="@../imagenes/images%20(10).jpg" />
+                     </image>
+                  </ImageView>
+                  <TextField layoutX="18.0" layoutY="18.0" prefHeight="141.0" prefWidth="382.0" />
+                  <TextField layoutX="424.0" layoutY="180.0" prefHeight="202.0" prefWidth="146.0" />
+                  <VBox layoutX="18.0" layoutY="181.0" prefHeight="200.0" prefWidth="382.0" />
+               </children>
+            </AnchorPane>
+        </content>
+      </ScrollPane>
+   </center>
+</BorderPane>
