@@ -67,7 +67,8 @@ public class ClienteChat {
             return;
         }
 
-        String textoPlano = mensaje.getEmisor()
+        String textoPlano = mensaje.getIdMensaje()
+                + "|||" + mensaje.getEmisor()
                 + "|||" + mensaje.getContenido()
                 + "|||" + mensaje.getHora();
 
