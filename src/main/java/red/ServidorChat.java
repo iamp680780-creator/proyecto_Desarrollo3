@@ -22,7 +22,7 @@ public class ServidorChat {
 
     private void difundir(byte[] datos, int longitud, InetSocketAddress origen){
         for (InetSocketAddress destino : clientes){
-            if (destino.equals(origen)){
+            if (!destino.equals(origen)){
                 continue;
             }
             try {
@@ -35,7 +35,7 @@ public class ServidorChat {
 
     }
 
-    public void iniciar() throws IOException {
+    public void iniciar() {
         ejecutando = true;
         byte[] buffer = new byte[2048];
         while (ejecutando){
@@ -63,5 +63,10 @@ public class ServidorChat {
             }
         }
     }
+    public void cerrar() {
+        ejecutando = false;
+        if (socket != null && !socket.isClosed()) {
+            socket.close();
+        }
+    }
 }
-//hola
