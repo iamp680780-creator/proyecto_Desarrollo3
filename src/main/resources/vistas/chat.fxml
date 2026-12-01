@@ -10,50 +10,60 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #1C1D1F;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
-   <center>
-      <ScrollPane hbarPolicy="NEVER" prefHeight="278.0" prefWidth="510.0" style="-fx-background-color: #1C1D1F;" vbarPolicy="NEVER" BorderPane.alignment="CENTER">
-        <content>
-          <AnchorPane fx:id="Chatindividual" minHeight="0.0" minWidth="0.0" prefHeight="250.0" prefWidth="600.0" style="-fx-background-color: #1C1D1F;" />
-        </content>
-      </ScrollPane>
-   </center>
-   <bottom>
-      <HBox prefHeight="58.0" prefWidth="600.0" BorderPane.alignment="CENTER">
-         <children>
-            <TextField fx:id="Mensaje" prefHeight="42.0" prefWidth="500.0" style="-fx-background-color: #193830;">
-               <HBox.margin>
-                  <Insets bottom="7.0" left="7.0" right="7.0" top="7.0" />
-               </HBox.margin>
-            </TextField>
-            <Button fx:id="EnviarMensaje" mnemonicParsing="false" prefHeight="32.0" prefWidth="66.0" style="-fx-background-color: #193830;" text="Enviar -&gt;" textFill="WHITE">
-               <HBox.margin>
-                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-               </HBox.margin>
-            </Button>
-         </children>
-      </HBox>
-   </bottom>
-   <top>
-      <HBox prefHeight="63.0" prefWidth="600.0" BorderPane.alignment="TOP_RIGHT">
-         <children>
-            <Label text="Foro anonimo" textFill="WHITE">
-               <font>
-                  <Font size="36.0" />
-               </font>
-               <HBox.margin>
-                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-               </HBox.margin>
-            </Label>
-            <Button fx:id="Inicio" alignment="TOP_CENTER" contentDisplay="RIGHT" mnemonicParsing="false" prefHeight="41.0" prefWidth="135.0" style="-fx-background-color: #193830;" text="Inicio" textFill="WHITE">
-               <font>
-                  <Font size="19.0" />
-               </font>
-               <HBox.margin>
-                  <Insets left="180.0" top="20.0" />
-               </HBox.margin>
-            </Button>
-         </children>
-      </HBox>
-   </top>
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity"
+            prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #1C1D1F;"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controladores.ChatController">
+    <center>
+        <ScrollPane fx:id="mensajesScroll" hbarPolicy="NEVER" prefHeight="278.0" prefWidth="510.0"
+                    style="-fx-background-color: #1C1D1F;" vbarPolicy="NEVER" BorderPane.alignment="CENTER">
+            <content>
+                <AnchorPane fx:id="Chatindividual" minHeight="0.0" minWidth="0.0" prefHeight="250.0"
+                            prefWidth="600.0" style="-fx-background-color: #1C1D1F;" />
+            </content>
+        </ScrollPane>
+    </center>
+    <bottom>
+        <HBox prefHeight="58.0" prefWidth="600.0" BorderPane.alignment="CENTER">
+            <children>
+                <TextField fx:id="Mensaje" onAction="#enviarMensaje" prefHeight="42.0" prefWidth="500.0"
+                           promptText="Escribe un mensaje..." style="-fx-background-color: #193830; -fx-text-fill: white;">
+                    <HBox.margin>
+                        <Insets bottom="7.0" left="7.0" right="7.0" top="7.0" />
+                    </HBox.margin>
+                </TextField>
+                <Button fx:id="EnviarMensaje" mnemonicParsing="false" onAction="#enviarMensaje"
+                        prefHeight="32.0" prefWidth="66.0" style="-fx-background-color: #193830;"
+                        text="Enviar -&gt;" textFill="WHITE">
+                    <HBox.margin>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                    </HBox.margin>
+                </Button>
+            </children>
+        </HBox>
+    </bottom>
+    <top>
+        <HBox prefHeight="63.0" prefWidth="600.0" BorderPane.alignment="TOP_RIGHT">
+            <children>
+                <Label text="Foro anonimo" textFill="WHITE">
+                    <font>
+                        <Font size="36.0" />
+                    </font>
+                    <HBox.margin>
+                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                    </HBox.margin>
+                </Label>
+                <Button fx:id="Inicio" alignment="TOP_CENTER" contentDisplay="RIGHT" mnemonicParsing="false"
+                        onAction="#volverInicio" prefHeight="41.0" prefWidth="135.0"
+                        style="-fx-background-color: #193830;" text="Inicio" textFill="WHITE">
+                    <font>
+                        <Font size="19.0" />
+                    </font>
+                    <HBox.margin>
+                        <Insets left="180.0" top="20.0" />
+                    </HBox.margin>
+                </Button>
+            </children>
+        </HBox>
+    </top>
 </BorderPane>
