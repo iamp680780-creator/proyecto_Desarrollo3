@@ -63,7 +63,6 @@ public class UsuarioDAO {
             }
 
         } catch (SQLException e) {
-            // Traduce errores de SQL a mensajes claros para la vista
             if ("23000".equals(e.getSQLState())) {
                 throw new SQLException("Ya existe un usuario con ese correo.", e);
             }
@@ -109,7 +108,6 @@ public class UsuarioDAO {
                 );
             }
         }catch (SQLException e) {
-            // Mantiene mensajes claros de credenciales y envuelve fallas de conexión/SQL
             if (e.getMessage() != null &&
                     (e.getMessage().startsWith("No existe") || e.getMessage().startsWith("Contraseña"))) {
                 throw e;

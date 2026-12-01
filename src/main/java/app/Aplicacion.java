@@ -12,7 +12,7 @@ public class Aplicacion extends Application {
     public void start(Stage stage) throws Exception {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/vistas/login.fxml"));
         Parent root = loader.load();
-        stage.setTitle("Iniciar sesión / Registro");
+        stage.setTitle("OwlBook");
         stage.setScene(new Scene(root));
         stage.show();
     }
