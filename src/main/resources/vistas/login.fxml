@@ -5,12 +5,34 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
+
+
+<VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #1C1D1F;" styleClass="login-root" stylesheets="@../css/login.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.conexiondb.CRUDEmpleadosController">
+    <children>
+      <Label prefHeight="18.0" prefWidth="60.0" text="Tinderson" textFill="WHITE">
+         <font>
+            <Font size="56.0" />
+         </font>
+      </Label>
+      <ImageView fitHeight="125.0" fitWidth="138.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../../../../Downloads/WhatsApp%20Image%202026-11-30%20at%202.27.09%20PM.jpeg" />
+         </image>
+      </ImageView>
+      <Label text="Login" textAlignment="CENTER" textFill="WHITE">
+         <font>
+            <Font size="17.0" />
+         </font>
+      </Label>
+        <GridPane hgap="10.0" prefHeight="58.0" prefWidth="600.0" vgap="20.0">
 
 <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity"
       prefHeight="420.0" prefWidth="600.0" spacing="12.0" styleClass="login-root"
@@ -27,11 +49,20 @@
         </Label>
 
         <GridPane hgap="12.0" vgap="14.0" maxWidth="420.0">
+
             <columnConstraints>
                 <ColumnConstraints hgrow="NEVER" minWidth="100.0" prefWidth="110.0"/>
                 <ColumnConstraints hgrow="ALWAYS" minWidth="180.0" prefWidth="280.0"/>
             </columnConstraints>
             <rowConstraints>
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            </rowConstraints>
+            <children>
+                <Label text="Nombre" textFill="WHITE" GridPane.columnIndex="1" />
+                <Label text="Contrasena" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <TextField fx:id="nombreText" style="-fx-background-color: #245856;" GridPane.columnIndex="2" />
+            <PasswordField style="-fx-background-color: #245856;" GridPane.columnIndex="2" GridPane.rowIndex="1" />
                 <RowConstraints minHeight="32.0" prefHeight="36.0"/>
                 <RowConstraints minHeight="32.0" prefHeight="36.0"/>
                 <RowConstraints minHeight="32.0" prefHeight="36.0"/>
@@ -47,6 +78,9 @@
                 <PasswordField fx:id="passwordField" promptText="••••••••" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
             </children>
         </GridPane>
+        <HBox alignment="CENTER" prefHeight="46.0" prefWidth="600.0" spacing="40.0">
+            <children>
+                <Button mnemonicParsing="false" prefHeight="26.0" prefWidth="236.0" style="-fx-base: #245856;" text="Ingresar" />
 
         <Label fx:id="estadoLabel" text="" wrapText="true"/>
 

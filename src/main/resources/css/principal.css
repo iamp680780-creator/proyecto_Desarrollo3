@@ -13,9 +13,6 @@
 /* Filas de contenido (HBox) */
 .hbox {
     -fx-background-color: #245856;
-    -fx-padding: 8 16 8 16;
-    -fx-spacing: 14;
-    -fx-alignment: CENTER_LEFT;
 }
 .Anchor-Pane{
     -fx-background-color: #1C473D;
