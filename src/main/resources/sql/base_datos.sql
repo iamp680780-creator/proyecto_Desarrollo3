@@ -4,13 +4,12 @@ CREATE DATABASE IF NOT EXISTS `proyecto_Desarrollo3`
 
 USE `proyecto_Desarrollo3`;
 
--- Usuarios y código único de contacto
+-- Usuarios para registro e inicio de sesión
 CREATE TABLE IF NOT EXISTS usuarios (
     id_usuario INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL,
     correo VARCHAR(120) NOT NULL UNIQUE,
     contrasena_hash VARCHAR(255) NOT NULL,
-    codigo_contacto VARCHAR(20) NOT NULL UNIQUE,
     fecha_registro DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -27,44 +26,3 @@ CREATE TABLE IF NOT EXISTS perfiles (
         FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario)
         ON DELETE CASCADE
 );
-
--- Foros
-CREATE TABLE IF NOT EXISTS foros (
-    id_foro INT AUTO_INCREMENT PRIMARY KEY,
-    titulo VARCHAR(100) NOT NULL UNIQUE,
-    descripcion VARCHAR(255) NOT NULL
-);
-
--- Publicaciones dentro de los foros
-CREATE TABLE IF NOT EXISTS publicaciones (
-    id_publicacion INT AUTO_INCREMENT PRIMARY KEY,
-    id_foro INT NOT NULL,
-    id_usuario INT NOT NULL,
-    titulo VARCHAR(150) NOT NULL,
-    contenido TEXT NOT NULL,
-    fecha_creacion DATETIME DEFAULT CURRENT_TIMESTAMP,
-    CONSTRAINT fk_pub_foro
-        FOREIGN KEY (id_foro) REFERENCES foros(id_foro)
-        ON DELETE CASCADE,
-    CONSTRAINT fk_pub_usuario
-        FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario)
-        ON DELETE CASCADE
-);
-
--- Contactos vinculados mediante código
-CREATE TABLE IF NOT EXISTS contactos_vinculados (
-    id_usuario INT NOT NULL,
-    id_contacto INT NOT NULL,
-    fecha_vinculo DATETIME DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (id_usuario, id_contacto),
-    CONSTRAINT fk_cv_usuario
-        FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario)
-        ON DELETE CASCADE,
-    CONSTRAINT fk_cv_contacto
-        FOREIGN KEY (id_contacto) REFERENCES usuarios(id_usuario)
-        ON DELETE CASCADE
-);
-
--- Datos iniciales: 2 foros precargados
-INSERT IGNORE INTO foros (titulo, descripcion) VALUES
-    ('Foro Anónimo', 'Foro general y chat en vivo de la comunidad sin mostrar identidad pública.');

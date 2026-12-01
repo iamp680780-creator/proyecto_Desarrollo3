@@ -23,7 +23,7 @@ public class UsuarioDAO {
             }
             return sb.toString();
         } catch (NoSuchAlgorithmException e) {
-            throw new RuntimeException("Error al hashear contraseña,", e);
+            throw new RuntimeException("Error al hashear contraseña", e);
         }
     }
 
