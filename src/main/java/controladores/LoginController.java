@@ -1,5 +1,4 @@
 package controladores;
-
 import config.Sesion;
 import datos.UsuarioDAO;
 import javafx.fxml.FXML;
@@ -15,98 +14,80 @@ import modelos.Usuario;
 import java.io.IOException;
 import java.sql.SQLException;
 
-public class LoginController {
+    public class LoginController {
 
-    @FXML
-    private TextField nombreField;
+        @FXML
+        private TextField nombreField;
 
-    @FXML
-    private TextField correoField;
+        @FXML
+        private TextField correoField;
 
-    @FXML
-    private PasswordField passwordField;
+        @FXML
+        private PasswordField passwordField;
 
-    @FXML
-    private Label estadoLabel;
+        @FXML
+        private Label estadoLabel;
 
-    private final UsuarioDAO usuarioDAO = new UsuarioDAO();
+        private final UsuarioDAO usuarioDAO = new UsuarioDAO();
 
-    @FXML
-    private void iniciarSesion() {
-        String correo = correoField.getText() != null ? correoField.getText().trim() : "";
-        String password = passwordField.getText() != null ? passwordField.getText() : "";
+        @FXML
+        private void onIniciarSesion() {
+            String correo = correoField.getText() != null ? correoField.getText().trim() : "";
+            String password = passwordField.getText() != null ? passwordField.getText() : "";
 
-        if (correo.isEmpty() || password.isEmpty()) {
-            estadoLabel.setText("Ingresa tu correo y contraseña.");
-            return;
+            if (correo.isEmpty() || password.isEmpty()) {
+                estadoLabel.setText("Ingresa tu correo y contraseña.");
+                return;
+            }
+
+            try {
+                Usuario usuario = usuarioDAO.iniciarSesion(correo, password);
+                Sesion.setUsuarioActual(usuario);
+                estadoLabel.setText("Sesión iniciada como " + usuario.getNombre());
+                abrirPrincipal();
+            } catch (SQLException e) {
+                estadoLabel.setText(e.getMessage());
+            }
         }
 
-        if (!correoValido(correo)) {
-            estadoLabel.setText("Solo se permiten correos institucionales (@unison.mx).");
-            return;
+        @FXML
+        private void onRegistrarUsuario() {
+            String nombre = nombreField.getText() != null ? nombreField.getText().trim() : "";
+            String correo = correoField.getText() != null ? correoField.getText().trim() : "";
+            String password = passwordField.getText() != null ? passwordField.getText() : "";
+
+            if (nombre.isEmpty() || correo.isEmpty() || password.isEmpty()) {
+                estadoLabel.setText("Completa nombre, correo y contraseña para registrarte.");
+                return;
+            }
+
+            try {
+                usuarioDAO.registrarUsuario(nombre, correo, password);
+                estadoLabel.setText("Usuario registrado. Ya puedes iniciar sesión.");
+                passwordField.clear();
+            } catch (SQLException e) {
+                estadoLabel.setText(e.getMessage());
+            }
         }
 
-        try {
-            Usuario usuario = usuarioDAO.iniciarSesion(correo, password);
-            Sesion.setUsuarioActual(usuario);
-            estadoLabel.setText("Sesión iniciada como " + usuario.getNombre());
-            abrirPrincipal();
-        } catch (SQLException e) {
-            estadoLabel.setText(e.getMessage());
-        }
-    }
-
-    @FXML
-    private void registrarUsuario() {
-        String nombre = nombreField.getText() != null ? nombreField.getText().trim() : "";
-        String correo = correoField.getText() != null ? correoField.getText().trim() : "";
-        String password = passwordField.getText() != null ? passwordField.getText() : "";
-
-        if (nombre.isEmpty() || correo.isEmpty() || password.isEmpty()) {
-            estadoLabel.setText("Completa nombre, correo y contraseña para registrarte.");
-            return;
-        }
-
-        if (!correoValido(correo)) {
-            estadoLabel.setText("El correo debe terminar en @unison.mx.");
-            return;
-        }
-
-        try {
-            usuarioDAO.registrarUsuario(nombre, correo, password);
-            estadoLabel.setText("Usuario registrado. Ya puedes iniciar sesión.");
+        @FXML
+        private void onLimpiar() {
+            nombreField.clear();
+            correoField.clear();
             passwordField.clear();
-        } catch (SQLException e) {
-            estadoLabel.setText(e.getMessage());
+            estadoLabel.setText("");
+        }
+
+        private void abrirPrincipal() {
+            try {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/vistas/principal.fxml"));
+                Parent root = loader.load();
+                Stage stage = (Stage) correoField.getScene().getWindow();
+                stage.setScene(new Scene(root));
+                stage.setTitle("Foro Anónimo en Vivo");
+                stage.show();
+            } catch (IOException e) {
+                estadoLabel.setText("Error al abrir la pantalla principal: " + e.getMessage());
+            }
         }
     }
-
-    @FXML
-    private void limpiar() {
-        nombreField.clear();
-        correoField.clear();
-        passwordField.clear();
-        estadoLabel.setText("");
-    }
-
-    private boolean correoValido(String correo) {
-        if (correo == null) {
-            return false;
-        }
-        String correoLimpio = correo.trim().toLowerCase();
-        return correoLimpio.matches("^[a-z0-9._%+-]+@unison\\.mx$");
-    }
-
-    private void abrirPrincipal() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/vistas/principal.fxml"));
-            Parent root = loader.load();
-            Stage stage = (Stage) correoField.getScene().getWindow();
-            stage.setScene(new Scene(root));
-            stage.setTitle("Foro Anónimo en Vivo");
-            stage.show();
-        } catch (IOException e) {
-            estadoLabel.setText("Error al abrir la pantalla principal: " + e.getMessage());
-        }
-    }
-}
