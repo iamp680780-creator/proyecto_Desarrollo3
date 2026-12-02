@@ -28,7 +28,7 @@ import java.util.concurrent.TimeUnit;
 
 public class ChatController {
 
-    private static final String HOST = "127.0.0.1";
+    private static final String HOST = "10.10.164.3";
     private static final int PUERTO = 5000;
     private static final String COMANDO_SYNC = "__SYNC__";
     private static final String INICIO_HISTORIAL = "__HISTORIAL_INICIO__";
