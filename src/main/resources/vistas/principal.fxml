@@ -208,32 +208,32 @@
                             <content>
                                 <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="146.0" prefWidth="903.0" style="-fx-background-color: #1C1D1F;">
                                     <children>
-                                        <ImageView fitHeight="150.0" fitWidth="140.0" layoutX="14.0" pickOnBounds="true" preserveRatio="true">
+                                        <ImageView fx:id="VideojuegoExtra1" fitHeight="150.0" fitWidth="140.0" layoutX="14.0" pickOnBounds="true" preserveRatio="true">
                                             <image>
                                                 <Image url="@../imagenes/images (3).jpg" />
                                             </image>
                                         </ImageView>
-                                        <ImageView fitHeight="150.0" fitWidth="120.0" layoutX="148.0" layoutY="-5.0" pickOnBounds="true" preserveRatio="true">
+                                        <ImageView fx:id="VideojuegoExtra2" fitHeight="150.0" fitWidth="120.0" layoutX="148.0" layoutY="-5.0" pickOnBounds="true" preserveRatio="true">
                                             <image>
                                                 <Image url="@../imagenes/images (4).jpg" />
                                             </image>
                                         </ImageView>
-                                        <ImageView fitHeight="150.0" fitWidth="120.0" layoutX="298.0" layoutY="-5.0" pickOnBounds="true" preserveRatio="true">
+                                        <ImageView fx:id="VideojuegoExtra3" fitHeight="150.0" fitWidth="120.0" layoutX="298.0" layoutY="-5.0" pickOnBounds="true" preserveRatio="true">
                                             <image>
                                                 <Image url="@../imagenes/images (3).jpg" />
                                             </image>
                                         </ImageView>
-                                        <ImageView fitHeight="150.0" fitWidth="120.0" layoutX="434.0" layoutY="-5.0" pickOnBounds="true" preserveRatio="true">
+                                        <ImageView fx:id="VideojuegoExtra4" fitHeight="150.0" fitWidth="120.0" layoutX="434.0" layoutY="-5.0" pickOnBounds="true" preserveRatio="true">
                                             <image>
                                                 <Image url="@../imagenes/images (4).jpg" />
                                             </image>
                                         </ImageView>
-                                        <ImageView fitHeight="150.0" fitWidth="120.0" layoutX="581.0" layoutY="-5.0" pickOnBounds="true" preserveRatio="true">
+                                        <ImageView fx:id="VideojuegoExtra5" fitHeight="150.0" fitWidth="120.0" layoutX="581.0" layoutY="-5.0" pickOnBounds="true" preserveRatio="true">
                                             <image>
                                                 <Image url="@../imagenes/images (4).jpg" />
                                             </image>
                                         </ImageView>
-                                        <ImageView fitHeight="150.0" fitWidth="120.0" layoutX="701.0" layoutY="-5.0" pickOnBounds="true" preserveRatio="true">
+                                        <ImageView fx:id="VideojuegoExtra6" fitHeight="150.0" fitWidth="120.0" layoutX="701.0" layoutY="-5.0" pickOnBounds="true" preserveRatio="true">
                                             <image>
                                                 <Image url="@../imagenes/images (3).jpg" />
                                             </image>

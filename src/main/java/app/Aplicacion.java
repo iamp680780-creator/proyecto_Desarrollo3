@@ -10,7 +10,7 @@ public class Aplicacion extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/vistas/perfil.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/vistas/login.fxml"));
         Parent root = loader.load();
         stage.setTitle("Iniciar sesión / Registro");
         stage.setScene(new Scene(root));
