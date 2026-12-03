@@ -63,7 +63,7 @@ public class UsuarioDAO {
             }
 
         } catch (SQLException e) {
-            // Traduce errores de SQL a mensajes claros para la vista
+            //EL error 23000 marca cuando se viola una restriccion de integridad
             if ("23000".equals(e.getSQLState())) {
                 throw new SQLException("Ya existe un usuario con ese correo.", e);
             }
