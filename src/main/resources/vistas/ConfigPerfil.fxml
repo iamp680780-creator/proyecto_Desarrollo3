@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
+
+<AnchorPane fx:controller="controladores.ConfigPerfilController" prefHeight="420.0" prefWidth="318.0" style="-fx-background-color: #1C1D1F;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+    <children>
+        <Pane layoutX="14.0" layoutY="16.0" prefHeight="389.0" prefWidth="288.0" style="-fx-background-color: #323338;">
+            <children>
+                <Label layoutX="16.0" layoutY="14.0" text="Configurar perfil" textFill="WHITE" />
+
+                <ImageView fx:id="previewFoto" fitHeight="84.0" fitWidth="92.0" layoutX="16.0" layoutY="40.0" pickOnBounds="true" preserveRatio="true" />
+                <Button layoutX="120.0" layoutY="68.0" mnemonicParsing="false" onAction="#seleccionarFoto" text="Cambiar foto" />
+
+                <Label layoutX="16.0" layoutY="134.0" text="Descripción" textFill="WHITE" />
+                <TextArea fx:id="descripcionArea" layoutX="16.0" layoutY="154.0" prefHeight="75.0" prefWidth="256.0" wrapText="true" />
+
+                <Label layoutX="16.0" layoutY="236.0" text="Redes" textFill="WHITE" />
+                <TextField fx:id="redesField" layoutX="16.0" layoutY="256.0" prefHeight="28.0" prefWidth="256.0" />
+
+                <Button layoutX="16.0" layoutY="302.0" mnemonicParsing="false" onAction="#guardarPerfil" text="Guardar" />
+                <Button layoutX="84.0" layoutY="302.0" mnemonicParsing="false" onAction="#volverPerfil" text="Volver" />
+
+                <Label fx:id="estadoLabel" layoutX="16.0" layoutY="340.0" prefWidth="256.0" text="" textFill="#D0D0D0" wrapText="true" />
+                <Button layoutX="152.0" layoutY="302.0" mnemonicParsing="false" onAction="#eliminarCuenta" style="-fx-background-color: #9e2a2b; -fx-text-fill: white;" text="Eliminar cuenta" />
+            </children>
+        </Pane>
+    </children>
+</AnchorPane>

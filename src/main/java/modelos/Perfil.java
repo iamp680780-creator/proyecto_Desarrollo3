@@ -8,6 +8,7 @@ public class Perfil {
     private int semestre;
     private byte[] fotoPerfil;
     private String fotoTipo;
+    private String redes;
 
     public Perfil() {
     }
@@ -23,20 +24,14 @@ public class Perfil {
         this.fotoTipo = fotoTipo;
     }
 
-    public int getIdPerfil() {
-        return idPerfil;
-    }
-
-    public void setIdPerfil(int idPerfil) {
-        this.idPerfil = idPerfil;
+    public Perfil(int idPerfil, int idUsuario, String biografia, String carrera,
+                  int semestre, byte[] fotoPerfil, String fotoTipo, String redes) {
+        this(idPerfil, idUsuario, biografia, carrera, semestre, fotoPerfil, fotoTipo);
+        this.redes = redes;
     }
 
     public int getIdUsuario() {
         return idUsuario;
-    }
-
-    public void setIdUsuario(int idUsuario) {
-        this.idUsuario = idUsuario;
     }
 
     public String getBiografia() {
@@ -51,16 +46,8 @@ public class Perfil {
         return carrera;
     }
 
-    public void setCarrera(String carrera) {
-        this.carrera = carrera;
-    }
-
     public int getSemestre() {
         return semestre;
-    }
-
-    public void setSemestre(int semestre) {
-        this.semestre = semestre;
     }
 
     public byte[] getFotoPerfil() {
@@ -71,11 +58,12 @@ public class Perfil {
         this.fotoPerfil = fotoPerfil;
     }
 
-    public String getFotoTipo() {
-        return fotoTipo;
+
+    public String getRedes() {
+        return redes;
     }
 
-    public void setFotoTipo(String fotoTipo) {
-        this.fotoTipo = fotoTipo;
+    public void setRedes(String redes) {
+        this.redes = redes;
     }
 }

@@ -116,4 +116,16 @@ public class UsuarioDAO {
             throw new SQLException("Error al consultar el usuario en la base de datos.", e);
         }
     }
+    public boolean eliminarUsuario(int idUsuario) throws SQLException {
+        String sql = "DELETE FROM usuarios WHERE id_usuario = ?";
+
+        try (Connection conn = ConexionBD.getConexion();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setInt(1, idUsuario);
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            throw new SQLException("Error al eliminar la cuenta del usuario.", e);
+        }
+    }
 }
