@@ -109,7 +109,6 @@ public class UsuarioDAO {
                 );
             }
         }catch (SQLException e) {
-            // Mantiene mensajes claros de credenciales y envuelve fallas de conexión/SQL
             if (e.getMessage() != null &&
                     (e.getMessage().startsWith("No existe") || e.getMessage().startsWith("Contraseña"))) {
                 throw e;

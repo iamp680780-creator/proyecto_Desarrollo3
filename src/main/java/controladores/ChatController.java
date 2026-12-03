@@ -18,9 +18,7 @@ import red.ClienteChat;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.LinkedHashSet;
-import java.util.List;
+import java.util.HashSet;
 import java.util.Set;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
@@ -31,8 +29,6 @@ public class ChatController {
     private static final String HOST = "10.10.164.3";
     private static final int PUERTO = 5000;
     private static final String COMANDO_SYNC = "__SYNC__";
-    private static final String INICIO_HISTORIAL = "__HISTORIAL_INICIO__";
-    private static final String FIN_HISTORIAL = "__HISTORIAL_FIN__";
     private static final DateTimeFormatter FORMATO_HORA = DateTimeFormatter.ofPattern("HH:mm");
 
     @FXML
@@ -52,9 +48,7 @@ public class ChatController {
 
     private ClienteChat clienteChat;
     private ScheduledExecutorService hiloActualizador;
-    private final Set<String> tramasMostradas = new LinkedHashSet<>();
-    private final List<String> bufferSincronizacion = new ArrayList<>();
-    private boolean recibiendoSincronizacion = false;
+    private final Set<String> tramasMostradas = new HashSet<>();
     private double siguienteY = 12.0;
 
     @FXML
@@ -80,7 +74,6 @@ public class ChatController {
             t.setDaemon(true);
             return t;
         });
-
         hiloActualizador.scheduleAtFixedRate(this::solicitarSincronizacion, 1, 2, TimeUnit.SECONDS);
     }
 
@@ -120,56 +113,27 @@ public class ChatController {
             String trama = emisor + "|||" + texto + "|||" + ahora;
 
             clienteChat.enviarMensaje(msg);
-            tramasMostradas.add(trama);
-            agregarBurbuja(emisor, texto, ahora.format(FORMATO_HORA));
             Mensaje.clear();
+            registrarYMostrarTrama(trama);
         } catch (IOException e) {
             agregarBurbuja("Sistema", "Error al enviar mensaje: " + e.getMessage(), "");
         }
     }
 
-    private synchronized void procesarTrama(String trama) {
-        if (trama == null || trama.isBlank()) {
+    private void procesarTrama(String trama) {
+        if (trama == null || trama.isBlank() || trama.startsWith(COMANDO_SYNC)) {
             return;
         }
-
-        if (trama.startsWith(INICIO_HISTORIAL)) {
-            recibiendoSincronizacion = true;
-            bufferSincronizacion.clear();
-            return;
-        }
-
-        if (trama.startsWith(FIN_HISTORIAL)) {
-            recibiendoSincronizacion = false;
-            List<String> snapshot = new ArrayList<>(bufferSincronizacion);
-            bufferSincronizacion.clear();
-            Platform.runLater(() -> renderizarHistorialReciente(snapshot));
-            return;
-        }
-
-        if (recibiendoSincronizacion) {
-            bufferSincronizacion.add(trama);
-            return;
-        }
-
-        if (tramasMostradas.add(trama)) {
-            Platform.runLater(() -> pintarTrama(trama));
-        }
+        registrarYMostrarTrama(trama);
     }
 
-    private void renderizarHistorialReciente(List<String> mensajesRecientes) {
-        tramasMostradas.clear();
-        Chatindividual.getChildren().clear();
-        siguienteY = 12.0;
-        Chatindividual.setPrefHeight(250.0);
-
-        for (String trama : mensajesRecientes) {
-            tramasMostradas.add(trama);
-            pintarTrama(trama);
+    private void registrarYMostrarTrama(String trama) {
+        synchronized (tramasMostradas) {
+            if (!tramasMostradas.add(trama)) {
+                return;
+            }
         }
-    }
 
-    private void pintarTrama(String trama) {
         String[] partes = trama.split("\\|\\|\\|", 3);
         String emisor = partes.length > 0 ? partes[0] : "Anónimo";
         String contenido = partes.length > 1 ? partes[1] : trama;
@@ -184,7 +148,8 @@ public class ChatController {
             }
         }
 
-        agregarBurbuja(emisor, contenido, hora);
+        String horaFinal = hora;
+        Platform.runLater(() -> agregarBurbuja(emisor, contenido, horaFinal));
     }
 
     private void agregarBurbuja(String emisor, String contenido, String hora) {

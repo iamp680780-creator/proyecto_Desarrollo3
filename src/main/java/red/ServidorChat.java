@@ -32,12 +32,10 @@ public class ServidorChat {
         this.clientes = ConcurrentHashMap.newKeySet();
         this.historialMensajes = new ArrayDeque<>();
         this.limpiador = Executors.newSingleThreadScheduledExecutor(r -> {
-            Thread t = new Thread(r, "ServidorChat-Limpiador");
+            Thread t = new Thread(r, "ServidorChat");
             t.setDaemon(true);
             return t;
         });
-        this.bytesActualesHistorial = 0;
-        this.ejecutando = false;
     }
 
     private synchronized void guardarEnHistorial(String mensaje) {
@@ -60,17 +58,15 @@ public class ServidorChat {
     private synchronized void limpiarHistorial() {
         historialMensajes.clear();
         bytesActualesHistorial = 0;
-        System.out.println("[ServidorChat] Historial limpiado automáticamente.");
     }
 
     private synchronized void enviarHistorialA(InetSocketAddress destino) {
         for (String msg : historialMensajes) {
             try {
                 byte[] datos = msg.getBytes(StandardCharsets.UTF_8);
-                DatagramPacket envio = new DatagramPacket(datos, datos.length, destino.getAddress(), destino.getPort());
-                socket.send(envio);
+                socket.send(new DatagramPacket(datos, datos.length, destino.getAddress(), destino.getPort()));
             } catch (IOException e) {
-                System.out.println("Error enviando historial a " + destino + ": " + e.getMessage());
+                System.err.println("Error enviando historial a " + destino + ": " + e.getMessage());
             }
         }
     }
@@ -81,10 +77,9 @@ public class ServidorChat {
                 continue;
             }
             try {
-                DatagramPacket envio = new DatagramPacket(datos, longitud, destino.getAddress(), destino.getPort());
-                socket.send(envio);
+                socket.send(new DatagramPacket(datos, longitud, destino.getAddress(), destino.getPort()));
             } catch (IOException e) {
-                System.out.println("Error difundiendo a " + destino + ": " + e.getMessage());
+                System.err.println("Error difundiendo a " + destino + ": " + e.getMessage());
             }
         }
     }
@@ -99,45 +94,42 @@ public class ServidorChat {
         );
 
         byte[] buffer = new byte[2048];
-        while (ejecutando) {
-            try {
-                DatagramPacket paquete = new DatagramPacket(buffer, buffer.length);
-                socket.receive(paquete);
+        try {
+            while (ejecutando) {
+                try {
+                    DatagramPacket paquete = new DatagramPacket(buffer, buffer.length);
+                    socket.receive(paquete);
 
-                InetSocketAddress origen = new InetSocketAddress(paquete.getAddress(), paquete.getPort());
-                clientes.add(origen);
+                    InetSocketAddress origen = new InetSocketAddress(paquete.getAddress(), paquete.getPort());
+                    clientes.add(origen);
 
-                String textoRecibido = new String(
-                        paquete.getData(),
-                        0,
-                        paquete.getLength(),
-                        StandardCharsets.UTF_8
-                );
+                    String textoRecibido = new String(
+                            paquete.getData(),
+                            0,
+                            paquete.getLength(),
+                            StandardCharsets.UTF_8
+                    );
 
-                if (COMANDO_SYNC.equals(textoRecibido)) {
-                    enviarHistorialA(origen);
-                    continue;
-                }
+                    if (COMANDO_SYNC.equals(textoRecibido)) {
+                        enviarHistorialA(origen);
+                        continue;
+                    }
 
-                // Ignora cualquier paquete de control interno por si acaso
-                if (textoRecibido.startsWith("__")) {
-                    continue;
-                }
-
-                guardarEnHistorial(textoRecibido);
-                System.out.println("Recibe de " + origen + " (" + bytesActualesHistorial + "/"
-                        + MAX_BYTES_HISTORIAL + " bytes): " + textoRecibido);
-                difundir(paquete.getData(), paquete.getLength(), origen);
-            } catch (SocketException e) {
-                if (!ejecutando) {
-                    break;
-                }
-                System.err.println("Error de socket en el servidor: " + e.getMessage());
-            } catch (IOException e) {
-                if (ejecutando) {
-                    System.err.println("Error recibiendo paquete: " + e.getMessage());
+                    guardarEnHistorial(textoRecibido);
+                    difundir(paquete.getData(), paquete.getLength(), origen);
+                } catch (SocketException e) {
+                    if (!ejecutando) {
+                        break;
+                    }
+                    System.err.println("Error de socket en el servidor: " + e.getMessage());
+                } catch (IOException e) {
+                    if (ejecutando) {
+                        System.err.println("Error recibiendo paquete: " + e.getMessage());
+                    }
                 }
             }
+        } finally {
+            limpiador.shutdownNow();
         }
     }
 
@@ -153,8 +145,7 @@ public class ServidorChat {
         int puerto = 5000;
         try {
             System.out.println("ServidorChat escuchando en puerto " + puerto + "...");
-            ServidorChat servidor = new ServidorChat(puerto);
-            servidor.iniciar();
+            new ServidorChat(puerto).iniciar();
         } catch (SocketException e) {
             System.err.println("No se pudo iniciar el servidor: " + e.getMessage());
         }
