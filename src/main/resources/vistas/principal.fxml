@@ -11,237 +11,240 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="768.0" prefWidth="600.0" styleClass="border-pane" stylesheets="@../css/principal.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
-   <center>
-      <ScrollPane prefHeight="829.0" prefWidth="600.0" vbarPolicy="NEVER" BorderPane.alignment="CENTER">
-        <content>
-          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="1115.0" prefWidth="598.0" style="-fx-background-color: #1C1D1F;">
-               <children>
-                  <HBox alignment="CENTER" layoutX="-9.0" layoutY="-6.0" prefHeight="74.0" prefWidth="607.0" style="-fx-background-color: #193830;">
-                     <children>
-                        <Label prefHeight="56.0" prefWidth="188.0" text="OwlBook" textAlignment="RIGHT" textFill="WHITE">
-                           <font>
-                              <Font size="39.0" />
-                           </font>
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity"
+            prefHeight="768.0" prefWidth="600.0" styleClass="border-pane"
+            stylesheets="@../css/principal.css"
+            xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controladores.PrincipalController">
+    <center>
+        <ScrollPane prefHeight="829.0" prefWidth="600.0" vbarPolicy="NEVER" BorderPane.alignment="CENTER">
+            <content>
+                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="1160.0" prefWidth="598.0" style="-fx-background-color: #1C1D1F;">
+                    <children>
+                        <HBox alignment="CENTER" layoutX="-9.0" layoutY="-6.0" prefHeight="74.0" prefWidth="607.0" style="-fx-background-color: #193830;">
+                            <children>
+                                <Label prefHeight="56.0" prefWidth="188.0" text="OwlBook" textAlignment="RIGHT" textFill="WHITE">
+                                    <font>
+                                        <Font size="39.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </HBox>
+                        <HBox layoutX="-1.0" layoutY="60.0" prefHeight="57.0" prefWidth="600.0">
+                            <children>
+                                <Button fx:id="Perfil" mnemonicParsing="false" onAction="#onIrPerfil"
+                                        prefHeight="23.0" prefWidth="158.0" style="-fx-background-color: #245856;"
+                                        text="Perfil" textFill="WHITE">
+                                    <HBox.margin>
+                                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                                    </HBox.margin>
+                                </Button>
+                                <Button fx:id="Inicio" mnemonicParsing="false"
+                                        prefHeight="23.0" prefWidth="162.0" style="-fx-background-color: #245856;"
+                                        text="Inicio" textFill="WHITE">
+                                    <HBox.margin>
+                                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                                    </HBox.margin>
+                                </Button>
+                                <Button fx:id="SalirSesion" mnemonicParsing="false" onAction="#onCerrarSesion"
+                                        prefHeight="23.0" prefWidth="157.0" style="-fx-background-color: #245856;"
+                                        text="Log out" textFill="WHITE">
+                                    <HBox.margin>
+                                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                                    </HBox.margin>
+                                </Button>
+                            </children>
+                        </HBox>
+                        <Label fx:id="estadoConexionLabel" layoutX="14.0" layoutY="112.0"
+                               prefWidth="570.0" text="" textFill="#A5D6A7" wrapText="true" />
+                        <Label layoutX="13.0" layoutY="132.0" minHeight="-Infinity" prefHeight="36.0" prefWidth="597.0"
+                               text="Videojuegos" textFill="WHITE">
+                            <font>
+                                <Font size="23.0" />
+                            </font>
                         </Label>
-                     </children></HBox>
-                  <ScrollPane hbarPolicy="NEVER" layoutX="-1.0" layoutY="169.0" prefHeight="139.0" prefWidth="600.0" vbarPolicy="NEVER">
-                     <content>
-                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="140.0" prefWidth="903.0" style="-fx-background-color: #1C1D1F;">
-                           <children>
-                              <HBox prefHeight="139.0" />
-                              <ImageView fx:id="Videojuego1" fitHeight="150.0" fitWidth="140.0" layoutX="14.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../imagenes/images (3).jpg" />
-                                 </image>
-                              </ImageView>
-                              <ImageView fx:id="Videojuego3" fitHeight="150.0" fitWidth="120.0" layoutX="298.0" layoutY="-5.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../imagenes/images (3).jpg" />
-                                 </image>
-                              </ImageView>
-                              <ImageView fx:id="Videojuego2" fitHeight="150.0" fitWidth="120.0" layoutX="148.0" layoutY="-5.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../imagenes/images (4).jpg" />
-                                 </image>
-                              </ImageView>
-                              <ImageView fx:id="Videojuego4" fitHeight="150.0" fitWidth="120.0" layoutX="434.0" layoutY="-5.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../imagenes/images (4).jpg" />
-                                 </image>
-                              </ImageView>
-                              <ImageView fx:id="Videojuego5" fitHeight="150.0" fitWidth="120.0" layoutX="581.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../imagenes/images (4).jpg" />
-                                 </image>
-                              </ImageView>
-                              <ImageView fx:id="Videojuego6" fitHeight="150.0" fitWidth="120.0" layoutX="701.0" layoutY="-5.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../imagenes/images (3).jpg" />
-                                 </image>
-                              </ImageView>
-                           </children>
-                        </AnchorPane>
-                     </content>
-                  </ScrollPane>
-                  <ScrollPane hbarPolicy="NEVER" layoutX="-1.0" layoutY="365.0" prefHeight="139.0" prefWidth="600.0" vbarPolicy="NEVER">
-                     <content>
-                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="140.0" prefWidth="903.0" style="-fx-background-color: #1C1D1F;">
-                           <children>
-                              <HBox prefHeight="139.0" />
-                              <ImageView fx:id="Charla1" fitHeight="150.0" fitWidth="140.0" layoutX="14.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../imagenes/Charla1.png" />
-                                 </image>
-                              </ImageView>
-                              <ImageView fx:id="Charla3" fitHeight="150.0" fitWidth="120.0" layoutX="299.0" layoutY="-10.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../imagenes/Charla1.png" />
-                                 </image>
-                              </ImageView>
-                              <ImageView fx:id="Charla2" fitHeight="150.0" fitWidth="120.0" layoutX="148.0" layoutY="-5.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../imagenes/Charla2.png" />
-                                 </image>
-                              </ImageView>
-                              <ImageView fx:id="Charla4" fitHeight="150.0" fitWidth="120.0" layoutX="434.0" layoutY="-5.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../imagenes/Charla2.png" />
-                                 </image>
-                              </ImageView>
-                              <ImageView fx:id="Charla5" fitHeight="150.0" fitWidth="120.0" layoutX="581.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../imagenes/Charla1.png" />
-                                 </image>
-                              </ImageView>
-                              <ImageView fx:id="Charla6" fitHeight="150.0" fitWidth="120.0" layoutX="701.0" layoutY="-5.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../imagenes/Charla2.png" />
-                                 </image>
-                              </ImageView>
-                           </children>
-                        </AnchorPane>
-                     </content>
-                  </ScrollPane>
-                  <ScrollPane hbarPolicy="NEVER" layoutX="-9.0" layoutY="982.0" prefHeight="138.0" prefWidth="600.0" vbarPolicy="NEVER">
-                     <content>
-                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="146.0" prefWidth="903.0" style="-fx-background-color: #1C1D1F;">
-                           <children>
-                              <HBox prefHeight="139.0" />
-                              <ImageView fitHeight="150.0" fitWidth="140.0" layoutX="14.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../imagenes/images (3).jpg" />
-                                 </image>
-                              </ImageView>
-                              <ImageView fitHeight="150.0" fitWidth="120.0" layoutX="298.0" layoutY="-5.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../imagenes/images (3).jpg" />
-                                 </image>
-                              </ImageView>
-                              <ImageView fitHeight="150.0" fitWidth="120.0" layoutX="148.0" layoutY="-5.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../imagenes/images (4).jpg" />
-                                 </image>
-                              </ImageView>
-                              <ImageView fitHeight="150.0" fitWidth="120.0" layoutX="434.0" layoutY="-5.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../imagenes/images (4).jpg" />
-                                 </image>
-                              </ImageView>
-                              <ImageView fitHeight="150.0" fitWidth="120.0" layoutX="581.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../imagenes/images (4).jpg" />
-                                 </image>
-                              </ImageView>
-                              <ImageView fitHeight="150.0" fitWidth="120.0" layoutX="701.0" layoutY="-5.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../imagenes/images (3).jpg" />
-                                 </image>
-                              </ImageView>
-                           </children>
-                        </AnchorPane>
-                     </content>
-                  </ScrollPane>
-                  <HBox alignment="TOP_CENTER" layoutX="3.0" layoutY="114.0" />
-                  <HBox alignment="TOP_CENTER" layoutX="13.0" layoutY="124.0">
-                     <children>
-                        <Label minHeight="-Infinity" prefHeight="47.0" prefWidth="597.0" text="Videojuegos" textFill="WHITE">
-                           <font>
-                              <Font size="23.0" />
-                           </font>
+                        <ScrollPane hbarPolicy="NEVER" layoutX="-1.0" layoutY="169.0" prefHeight="139.0" prefWidth="600.0" vbarPolicy="NEVER">
+                            <content>
+                                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="140.0" prefWidth="903.0" style="-fx-background-color: #1C1D1F;">
+                                    <children>
+                                        <ImageView fx:id="Videojuego1" fitHeight="150.0" fitWidth="140.0" layoutX="14.0" pickOnBounds="true" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../imagenes/images (3).jpg" />
+                                            </image>
+                                        </ImageView>
+                                        <ImageView fx:id="Videojuego2" fitHeight="150.0" fitWidth="120.0" layoutX="148.0" layoutY="-5.0" pickOnBounds="true" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../imagenes/images (4).jpg" />
+                                            </image>
+                                        </ImageView>
+                                        <ImageView fx:id="Videojuego3" fitHeight="150.0" fitWidth="120.0" layoutX="298.0" layoutY="-5.0" pickOnBounds="true" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../imagenes/images (3).jpg" />
+                                            </image>
+                                        </ImageView>
+                                        <ImageView fx:id="Videojuego4" fitHeight="150.0" fitWidth="120.0" layoutX="434.0" layoutY="-5.0" pickOnBounds="true" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../imagenes/images (4).jpg" />
+                                            </image>
+                                        </ImageView>
+                                        <ImageView fx:id="Videojuego5" fitHeight="150.0" fitWidth="120.0" layoutX="581.0" layoutY="-5.0" pickOnBounds="true" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../imagenes/images (4).jpg" />
+                                            </image>
+                                        </ImageView>
+                                        <ImageView fx:id="Videojuego6" fitHeight="150.0" fitWidth="120.0" layoutX="701.0" layoutY="-5.0" pickOnBounds="true" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../imagenes/images (3).jpg" />
+                                            </image>
+                                        </ImageView>
+                                    </children>
+                                </AnchorPane>
+                            </content>
+                        </ScrollPane>
+                        <Label layoutX="13.0" layoutY="317.0" minHeight="-Infinity" prefHeight="47.0" prefWidth="566.0"
+                               text="Charla" textFill="WHITE">
+                            <font>
+                                <Font size="23.0" />
+                            </font>
                         </Label>
-                     </children>
-                  </HBox>
-                  <Label layoutX="13.0" layoutY="317.0" minHeight="-Infinity" prefHeight="47.0" prefWidth="566.0" text="Charla" textFill="WHITE">
-                     <font>
-                        <Font size="23.0" />
-                     </font>
-                  </Label>
-                  <Label layoutY="514.0" minHeight="-Infinity" prefHeight="31.0" prefWidth="598.0" textFill="WHITE">
-                     <font>
-                        <Font size="23.0" />
-                     </font>
-                  </Label>
-                  <HBox layoutX="-1.0" layoutY="60.0" prefHeight="57.0" prefWidth="600.0">
-                     <children>
-                        <Button fx:id="Perfil" mnemonicParsing="false" prefHeight="23.0" prefWidth="158.0" style="-fx-background-color: #245856;" text="Perfil" textFill="WHITE">
-                           <HBox.margin>
-                              <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-                           </HBox.margin>
-                        </Button>
-                        <Button fx:id="Inicio" mnemonicParsing="false" prefHeight="23.0" prefWidth="162.0" style="-fx-background-color: #245856;" text="Inicio" textFill="WHITE">
-                           <HBox.margin>
-                              <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-                           </HBox.margin>
-                        </Button>
-                        <Button fx:id="SalirSesion" mnemonicParsing="false" prefHeight="23.0" prefWidth="157.0" style="-fx-background-color: #245856;" text="Log out" textFill="WHITE">
-                           <HBox.margin>
-                              <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-                           </HBox.margin>
-                        </Button>
-                     </children>
-                  </HBox>
-                  <ScrollPane hbarPolicy="NEVER" layoutX="-3.0" layoutY="742.0" prefHeight="139.0" prefWidth="600.0" vbarPolicy="NEVER">
-                     <content>
-                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="140.0" prefWidth="903.0" style="-fx-background-color: #1C1D1F;">
-                           <children>
-                              <HBox prefHeight="139.0" />
-                              <ImageView fx:id="Musica1" fitHeight="150.0" fitWidth="140.0" layoutX="14.0" pickOnBounds="true">
-                                 <image>
-                                    <Image url="@../imagenes/images (8).jpg" />
-                                 </image>
-                              </ImageView>
-                              <ImageView fx:id="Musica3" fitHeight="150.0" fitWidth="120.0" layoutX="330.0" layoutY="-5.0" pickOnBounds="true">
-                                 <image>
-                                    <Image url="@../imagenes/images (8).jpg" />
-                                 </image>
-                              </ImageView>
-                              <ImageView fx:id="Musica2" fitHeight="150.0" fitWidth="120.0" layoutX="170.0" layoutY="-5.0" pickOnBounds="true">
-                                 <image>
-                                    <Image url="@../imagenes/images (7).jpg" />
-                                 </image>
-                              </ImageView>
-                              <ImageView fx:id="Musica4" fitHeight="150.0" fitWidth="120.0" layoutX="472.0" pickOnBounds="true">
-                                 <image>
-                                    <Image url="@../imagenes/images (7).jpg" />
-                                 </image>
-                              </ImageView>
-                              <ImageView fx:id="Musica5" fitHeight="150.0" fitWidth="120.0" layoutX="618.0" layoutY="-5.0" pickOnBounds="true">
-                                 <image>
-                                    <Image url="@../imagenes/images (8).jpg" />
-                                 </image>
-                              </ImageView>
-                              <ImageView fx:id="Musica6" fitHeight="150.0" fitWidth="120.0" layoutX="762.0" pickOnBounds="true">
-                                 <image>
-                                    <Image url="@../imagenes/images (7).jpg" />
-                                 </image>
-                              </ImageView>
-                           </children>
-                        </AnchorPane>
-                     </content>
-                  </ScrollPane>
-                  <HBox layoutX="-6.0" layoutY="564.0" prefHeight="100.0" prefWidth="607.0">
-                     <children>
-                        <ImageView fitHeight="112.0" fitWidth="605.0" pickOnBounds="true">
-                           <image>
-                              <Image url="@../../../../../../Downloads/images%20(3).jpg" />
-                           </image>
-                        </ImageView>
-                     </children>
-                  </HBox>
-                  <Label layoutX="23.0" layoutY="691.0" minHeight="-Infinity" prefHeight="47.0" prefWidth="566.0" text="Musica" textFill="WHITE">
-                     <font>
-                        <Font size="23.0" />
-                     </font>
-                  </Label>
-                  <Label layoutX="8.0" layoutY="924.0" minHeight="-Infinity" prefHeight="47.0" prefWidth="597.0" text="Videojuegos" textFill="WHITE">
-                     <font>
-                        <Font size="23.0" />
-                     </font>
-                  </Label>
-               </children>
-            </AnchorPane>
-        </content>
-      </ScrollPane>
-   </center>
+                        <ScrollPane hbarPolicy="NEVER" layoutX="-1.0" layoutY="365.0" prefHeight="139.0" prefWidth="600.0" vbarPolicy="NEVER">
+                            <content>
+                                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="140.0" prefWidth="903.0" style="-fx-background-color: #1C1D1F;">
+                                    <children>
+                                        <ImageView fx:id="Charla1" fitHeight="150.0" fitWidth="140.0" layoutX="14.0" pickOnBounds="true" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../imagenes/Charla1.png" />
+                                            </image>
+                                        </ImageView>
+                                        <ImageView fx:id="Charla2" fitHeight="150.0" fitWidth="120.0" layoutX="148.0" layoutY="-5.0" pickOnBounds="true" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../imagenes/Charla2.png" />
+                                            </image>
+                                        </ImageView>
+                                        <ImageView fx:id="Charla3" fitHeight="150.0" fitWidth="120.0" layoutX="299.0" layoutY="-10.0" pickOnBounds="true" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../imagenes/Charla1.png" />
+                                            </image>
+                                        </ImageView>
+                                        <ImageView fx:id="Charla4" fitHeight="150.0" fitWidth="120.0" layoutX="434.0" layoutY="-5.0" pickOnBounds="true" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../imagenes/Charla2.png" />
+                                            </image>
+                                        </ImageView>
+                                        <ImageView fx:id="Charla5" fitHeight="150.0" fitWidth="120.0" layoutX="581.0" layoutY="-5.0" pickOnBounds="true" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../imagenes/Charla1.png" />
+                                            </image>
+                                        </ImageView>
+                                        <ImageView fx:id="Charla6" fitHeight="150.0" fitWidth="120.0" layoutX="701.0" layoutY="-5.0" pickOnBounds="true" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../imagenes/Charla2.png" />
+                                            </image>
+                                        </ImageView>
+                                    </children>
+                                </AnchorPane>
+                            </content>
+                        </ScrollPane>
+                        <HBox layoutX="-6.0" layoutY="564.0" prefHeight="100.0" prefWidth="607.0">
+                            <children>
+                                <ImageView fitHeight="112.0" fitWidth="605.0" pickOnBounds="true">
+                                    <image>
+                                        <Image url="@../imagenes/images (3).jpg" />
+                                    </image>
+                                </ImageView>
+                            </children>
+                        </HBox>
+                        <Label layoutX="23.0" layoutY="691.0" minHeight="-Infinity" prefHeight="47.0" prefWidth="566.0"
+                               text="Musica" textFill="WHITE">
+                            <font>
+                                <Font size="23.0" />
+                            </font>
+                        </Label>
+                        <ScrollPane hbarPolicy="NEVER" layoutX="-3.0" layoutY="742.0" prefHeight="139.0" prefWidth="600.0" vbarPolicy="NEVER">
+                            <content>
+                                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="140.0" prefWidth="903.0" style="-fx-background-color: #1C1D1F;">
+                                    <children>
+                                        <ImageView fx:id="Musica1" fitHeight="150.0" fitWidth="140.0" layoutX="14.0" pickOnBounds="true">
+                                            <image>
+                                                <Image url="@../imagenes/images (8).jpg" />
+                                            </image>
+                                        </ImageView>
+                                        <ImageView fx:id="Musica2" fitHeight="150.0" fitWidth="120.0" layoutX="170.0" layoutY="-5.0" pickOnBounds="true">
+                                            <image>
+                                                <Image url="@../imagenes/images (7).jpg" />
+                                            </image>
+                                        </ImageView>
+                                        <ImageView fx:id="Musica3" fitHeight="150.0" fitWidth="120.0" layoutX="330.0" layoutY="-5.0" pickOnBounds="true">
+                                            <image>
+                                                <Image url="@../imagenes/images (8).jpg" />
+                                            </image>
+                                        </ImageView>
+                                        <ImageView fx:id="Musica4" fitHeight="150.0" fitWidth="120.0" layoutX="472.0" pickOnBounds="true">
+                                            <image>
+                                                <Image url="@../imagenes/images (7).jpg" />
+                                            </image>
+                                        </ImageView>
+                                        <ImageView fx:id="Musica5" fitHeight="150.0" fitWidth="120.0" layoutX="618.0" layoutY="-5.0" pickOnBounds="true">
+                                            <image>
+                                                <Image url="@../imagenes/images (8).jpg" />
+                                            </image>
+                                        </ImageView>
+                                        <ImageView fx:id="Musica6" fitHeight="150.0" fitWidth="120.0" layoutX="762.0" pickOnBounds="true">
+                                            <image>
+                                                <Image url="@../imagenes/images (7).jpg" />
+                                            </image>
+                                        </ImageView>
+                                    </children>
+                                </AnchorPane>
+                            </content>
+                        </ScrollPane>
+                        <Label layoutX="8.0" layoutY="924.0" minHeight="-Infinity" prefHeight="47.0" prefWidth="597.0"
+                               text="Videojuegos" textFill="WHITE">
+                            <font>
+                                <Font size="23.0" />
+                            </font>
+                        </Label>
+                        <ScrollPane hbarPolicy="NEVER" layoutX="-9.0" layoutY="982.0" prefHeight="138.0" prefWidth="600.0" vbarPolicy="NEVER">
+                            <content>
+                                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="146.0" prefWidth="903.0" style="-fx-background-color: #1C1D1F;">
+                                    <children>
+                                        <ImageView fitHeight="150.0" fitWidth="140.0" layoutX="14.0" pickOnBounds="true" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../imagenes/images (3).jpg" />
+                                            </image>
+                                        </ImageView>
+                                        <ImageView fitHeight="150.0" fitWidth="120.0" layoutX="148.0" layoutY="-5.0" pickOnBounds="true" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../imagenes/images (4).jpg" />
+                                            </image>
+                                        </ImageView>
+                                        <ImageView fitHeight="150.0" fitWidth="120.0" layoutX="298.0" layoutY="-5.0" pickOnBounds="true" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../imagenes/images (3).jpg" />
+                                            </image>
+                                        </ImageView>
+                                        <ImageView fitHeight="150.0" fitWidth="120.0" layoutX="434.0" layoutY="-5.0" pickOnBounds="true" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../imagenes/images (4).jpg" />
+                                            </image>
+                                        </ImageView>
+                                        <ImageView fitHeight="150.0" fitWidth="120.0" layoutX="581.0" layoutY="-5.0" pickOnBounds="true" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../imagenes/images (4).jpg" />
+                                            </image>
+                                        </ImageView>
+                                        <ImageView fitHeight="150.0" fitWidth="120.0" layoutX="701.0" layoutY="-5.0" pickOnBounds="true" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../imagenes/images (3).jpg" />
+                                            </image>
+                                        </ImageView>
+                                    </children>
+                                </AnchorPane>
+                            </content>
+                        </ScrollPane>
+                    </children>
+                </AnchorPane>
+            </content>
+        </ScrollPane>
+    </center>
 </BorderPane>

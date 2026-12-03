@@ -26,7 +26,7 @@ import java.util.concurrent.TimeUnit;
 
 public class ChatController {
 
-    private static final String HOST = "10.10.164.3";
+    private static final String HOST = "192.168.1.26";
     private static final int PUERTO = 5000;
     private static final String COMANDO_SYNC = "__SYNC__";
     private static final DateTimeFormatter FORMATO_HORA = DateTimeFormatter.ofPattern("HH:mm");
@@ -39,9 +39,6 @@ public class ChatController {
 
     @FXML
     private TextField Mensaje;
-
-    @FXML
-    private Button EnviarMensaje;
 
     @FXML
     private Button Inicio;

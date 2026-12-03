@@ -133,14 +133,6 @@ public class ServidorChat {
         }
     }
 
-    public void cerrar() {
-        ejecutando = false;
-        limpiador.shutdownNow();
-        if (socket != null && !socket.isClosed()) {
-            socket.close();
-        }
-    }
-
     public static void main(String[] args) {
         int puerto = 5000;
         try {
