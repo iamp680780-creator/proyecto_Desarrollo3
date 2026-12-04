@@ -14,12 +14,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity"
-      prefHeight="440.0" prefWidth="600.0" spacing="8.0"
-      style="-fx-background-color: #1C1D1F;" styleClass="login-root"
-      stylesheets="@../css/login.css"
-      xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="controladores.LoginController">
+<VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="440.0" prefWidth="600.0" spacing="8.0" style="-fx-background-color: #1C1D1F;" styleClass="login-root" stylesheets="@../css/login.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controladores.LoginController">
     <children>
         <Label text="OwlBook" textFill="WHITE">
             <font>
@@ -29,7 +24,7 @@
         <ImageView fitHeight="100.0" fitWidth="110.0" pickOnBounds="true" preserveRatio="true">
             <image>
                 <!-- Mueve tu imagen a src/main/resources/imagenes/logo.jpeg y ajusta la ruta -->
-                <Image url="@../../../../../../Downloads/WhatsApp%20Image%202026-11-30%20at%202.27.09%20PM.jpeg" />
+                <Image url="@../imagenes/logo.jpeg" />
             </image>
         </ImageView>
         <Label text="Login / Registro" textAlignment="CENTER" textFill="WHITE">
@@ -54,15 +49,9 @@
                 <Label text="Correo" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                 <Label text="Contraseña" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="2" />
 
-                <TextField fx:id="nombreField" promptText="Tu nombre (para registro)"
-                           style="-fx-background-color: #245856; -fx-text-fill: white;"
-                           GridPane.columnIndex="2" GridPane.rowIndex="0" />
-                <TextField fx:id="correoField" promptText="correo@ejemplo.com"
-                           style="-fx-background-color: #245856; -fx-text-fill: white;"
-                           GridPane.columnIndex="2" GridPane.rowIndex="1" />
-                <PasswordField fx:id="passwordField" promptText="Contraseña"
-                               style="-fx-background-color: #245856; -fx-text-fill: white;"
-                               GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                <TextField fx:id="nombreField" promptText="Tu nombre (para registro)" style="-fx-background-color: #245856; -fx-text-fill: white;" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                <TextField fx:id="correoField" promptText="correo@ejemplo.com" style="-fx-background-color: #245856; -fx-text-fill: white;" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                <PasswordField fx:id="passwordField" promptText="Contraseña" style="-fx-background-color: #245856; -fx-text-fill: white;" GridPane.columnIndex="2" GridPane.rowIndex="2" />
             </children>
             <VBox.margin>
                 <Insets bottom="10.0" top="10.0" />
@@ -71,15 +60,9 @@
         <Label fx:id="estadoLabel" text="" textFill="#A5D6A7" wrapText="true" />
         <HBox alignment="CENTER" prefHeight="40.0" prefWidth="600.0" spacing="16.0">
             <children>
-                <Button mnemonicParsing="false" onAction="#onIniciarSesion"
-                        prefHeight="28.0" prefWidth="130.0"
-                        style="-fx-base: #245856;" text="Iniciar sesión" />
-                <Button mnemonicParsing="false" onAction="#onRegistrarUsuario"
-                        prefHeight="28.0" prefWidth="130.0"
-                        style="-fx-base: #245856;" text="Registrarse" />
-                <Button mnemonicParsing="false" onAction="#onLimpiar"
-                        prefHeight="28.0" prefWidth="90.0"
-                        style="-fx-base: #245856;" text="Limpiar" />
+                <Button mnemonicParsing="false" onAction="#onIniciarSesion" prefHeight="28.0" prefWidth="130.0" style="-fx-base: #245856;" text="Iniciar sesión" />
+                <Button mnemonicParsing="false" onAction="#onRegistrarUsuario" prefHeight="28.0" prefWidth="130.0" style="-fx-base: #245856;" text="Registrarse" />
+                <Button mnemonicParsing="false" onAction="#onLimpiar" prefHeight="28.0" prefWidth="90.0" style="-fx-base: #245856;" text="Limpiar" />
             </children>
         </HBox>
     </children>

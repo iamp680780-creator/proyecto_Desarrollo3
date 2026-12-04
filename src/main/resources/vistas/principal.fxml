@@ -11,11 +11,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity"
-            prefHeight="768.0" prefWidth="600.0" styleClass="border-pane"
-            stylesheets="@../css/principal.css"
-            xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="controladores.PrincipalController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="768.0" prefWidth="600.0" styleClass="border-pane" stylesheets="@../css/principal.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controladores.PrincipalController">
     <center>
         <ScrollPane prefHeight="829.0" prefWidth="600.0" vbarPolicy="NEVER" BorderPane.alignment="CENTER">
             <content>
@@ -32,33 +28,25 @@
                         </HBox>
                         <HBox layoutX="-1.0" layoutY="60.0" prefHeight="57.0" prefWidth="600.0">
                             <children>
-                                <Button fx:id="Perfil" mnemonicParsing="false" onAction="#onIrPerfil"
-                                        prefHeight="23.0" prefWidth="158.0" style="-fx-background-color: #245856;"
-                                        text="Perfil" textFill="WHITE">
+                                <Button fx:id="Perfil" mnemonicParsing="false" onAction="#onIrPerfil" prefHeight="23.0" prefWidth="158.0" style="-fx-background-color: #245856;" text="Perfil" textFill="WHITE">
                                     <HBox.margin>
                                         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
                                     </HBox.margin>
                                 </Button>
-                                <Button fx:id="Inicio" mnemonicParsing="false"
-                                        prefHeight="23.0" prefWidth="162.0" style="-fx-background-color: #245856;"
-                                        text="Inicio" textFill="WHITE">
+                                <Button fx:id="Inicio" mnemonicParsing="false" prefHeight="23.0" prefWidth="162.0" style="-fx-background-color: #245856;" text="Inicio" textFill="WHITE">
                                     <HBox.margin>
                                         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
                                     </HBox.margin>
                                 </Button>
-                                <Button fx:id="SalirSesion" mnemonicParsing="false" onAction="#onCerrarSesion"
-                                        prefHeight="23.0" prefWidth="157.0" style="-fx-background-color: #245856;"
-                                        text="Log out" textFill="WHITE">
+                                <Button fx:id="SalirSesion" mnemonicParsing="false" onAction="#onCerrarSesion" prefHeight="23.0" prefWidth="157.0" style="-fx-background-color: #245856;" text="Log out" textFill="WHITE">
                                     <HBox.margin>
                                         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
                                     </HBox.margin>
                                 </Button>
                             </children>
                         </HBox>
-                        <Label fx:id="estadoConexionLabel" layoutX="14.0" layoutY="112.0"
-                               prefWidth="570.0" text="" textFill="#A5D6A7" wrapText="true" />
-                        <Label layoutX="13.0" layoutY="132.0" minHeight="-Infinity" prefHeight="36.0" prefWidth="597.0"
-                               text="Videojuegos" textFill="WHITE">
+                        <Label fx:id="estadoConexionLabel" layoutX="14.0" layoutY="112.0" prefWidth="570.0" text="" textFill="#A5D6A7" wrapText="true" />
+                        <Label layoutX="13.0" layoutY="132.0" minHeight="-Infinity" prefHeight="36.0" prefWidth="597.0" text="Videojuegos" textFill="WHITE">
                             <font>
                                 <Font size="23.0" />
                             </font>
@@ -101,8 +89,7 @@
                                 </AnchorPane>
                             </content>
                         </ScrollPane>
-                        <Label layoutX="13.0" layoutY="317.0" minHeight="-Infinity" prefHeight="47.0" prefWidth="566.0"
-                               text="Charla" textFill="WHITE">
+                        <Label layoutX="13.0" layoutY="317.0" minHeight="-Infinity" prefHeight="47.0" prefWidth="566.0" text="Charla" textFill="WHITE">
                             <font>
                                 <Font size="23.0" />
                             </font>
@@ -149,13 +136,12 @@
                             <children>
                                 <ImageView fitHeight="112.0" fitWidth="605.0" pickOnBounds="true">
                                     <image>
-                                        <Image url="@../imagenes/images (3).jpg" />
+                                        <Image url="@../imagenes/banner.jpg" />
                                     </image>
                                 </ImageView>
                             </children>
                         </HBox>
-                        <Label layoutX="23.0" layoutY="691.0" minHeight="-Infinity" prefHeight="47.0" prefWidth="566.0"
-                               text="Musica" textFill="WHITE">
+                        <Label layoutX="23.0" layoutY="691.0" minHeight="-Infinity" prefHeight="47.0" prefWidth="566.0" text="Musica" textFill="WHITE">
                             <font>
                                 <Font size="23.0" />
                             </font>
@@ -198,8 +184,7 @@
                                 </AnchorPane>
                             </content>
                         </ScrollPane>
-                        <Label layoutX="8.0" layoutY="924.0" minHeight="-Infinity" prefHeight="47.0" prefWidth="597.0"
-                               text="Videojuegos" textFill="WHITE">
+                        <Label layoutX="8.0" layoutY="924.0" minHeight="-Infinity" prefHeight="47.0" prefWidth="597.0" text="Videojuegos" textFill="WHITE">
                             <font>
                                 <Font size="23.0" />
                             </font>
