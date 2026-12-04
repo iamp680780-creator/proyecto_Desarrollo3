@@ -45,11 +45,11 @@ public class PerfilDAO {
         String sql = "UPDATE perfiles SET biografia = ?, carrera = ?, semestre = ?, redes = ? " +
                 "WHERE id_usuario = ?";
 
-        // Abrimos conexión y PreparedStatement
+        // Abrimos conexiOn y PreparedStatement
         try (Connection conn = ConexionBD.getConexion();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            // Se asignan los parámetros
+            // Se asignan los parametros
             ps.setString(1, perfil.getBiografia());
             ps.setString(2, perfil.getCarrera());
             ps.setInt(3, perfil.getSemestre());
