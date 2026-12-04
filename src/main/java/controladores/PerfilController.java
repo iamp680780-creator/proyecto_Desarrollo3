@@ -83,4 +83,17 @@ public class PerfilController {
             }
         }
     }
+
+    @FXML
+    private void VolverInicio() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/vistas/principal.fxml"));
+            Parent root = loader.load();
+            Stage stage = (Stage) RedesPerfil.getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.show();
+        }catch (IOException e) {
+            RedesPerfil.setText("Error al cambiar de vista: " + e.getMessage());
+        }
+    }
 }
