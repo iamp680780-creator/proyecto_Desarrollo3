@@ -23,6 +23,7 @@
         </Label>
         <ImageView fitHeight="100.0" fitWidth="110.0" pickOnBounds="true" preserveRatio="true">
             <image>
+
                 <!-- Mueve tu imagen a src/main/resources/imagenes/logo.jpeg y ajusta la ruta -->
                 <Image url="@../imagenes/logo.jpeg" />
             </image>

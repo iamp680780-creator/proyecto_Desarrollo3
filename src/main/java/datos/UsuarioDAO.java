@@ -63,7 +63,7 @@ public class UsuarioDAO {
             }
 
         } catch (SQLException e) {
-            //EL error 23000 marca cuando se viola una restriccion de integridad
+            //EL error 23000 marca cuando hay dos correos iguales
             if ("23000".equals(e.getSQLState())) {
                 throw new SQLException("Ya existe un usuario con ese correo.", e);
             }
@@ -75,7 +75,7 @@ public class UsuarioDAO {
         String sql = "SELECT id_usuario, nombre, correo, contrasena_hash, codigo_contacto, fecha_registro "+ "FROM usuarios WHERE correo = ?";
 
         //hashea la contraseña ingresada para compararla con la que esta guardad
-        String hashIngrasado = hashearPassword(passwordPlano);
+        String hashIngresado = hashearPassword(passwordPlano);
 
         try(Connection conn = ConexionBD.getConexion();
         PreparedStatement ps = conn.prepareStatement(sql)){
@@ -89,7 +89,7 @@ public class UsuarioDAO {
                 }
 
                 String hashGuardado = rs.getString("contrasena_hash");
-                if (!hashGuardado.equals(hashIngrasado)){
+                if (!hashGuardado.equals(hashIngresado)){
                     throw new SQLException("Contraseña incorrecta.");
 
                 }

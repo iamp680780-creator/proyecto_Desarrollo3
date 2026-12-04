@@ -38,7 +38,7 @@ public class PerfilDAO {
     }
 
 
-    // actualizarDatos
+
     public boolean actualizarDatos(Perfil perfil) throws SQLException {
 
         // Actualiza los campos de texto, redes y semestre para el usuario
